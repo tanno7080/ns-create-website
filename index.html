@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERVICE | 株式会社N's Create.</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #1a1a1a;
+    --gray-1: #555555;
+    --gray-2: #888888;
+    --gray-3: #aaaaaa;
+    --gray-4: #cccccc;
+    --gray-5: #e8e8e8;
+    --gray-6: #f5f5f5;
+    --white: #ffffff;
+    --serif: 'Georgia', 'Yu Mincho', 'YuMincho', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 48px;
+    background: var(--white);
+    border-bottom: 0.5px solid var(--gray-5);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .nav-logo small {
+    display: block;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--gray-3);
+    margin-top: 3px;
+    font-style: normal;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gray-2);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-links a.active {
+    color: var(--black);
+    border-bottom: 0.5px solid var(--black);
+    padding-bottom: 1px;
+  }
+
+  .nav-cta {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--black);
+    border: 0.5px solid var(--gray-2);
+    padding: 8px 18px;
+    background: var(--white);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--gray-6); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 72px 48px 64px;
+    border-bottom: 0.5px solid var(--gray-5);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: end;
+  }
+
+  .breadcrumb {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--gray-3);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .breadcrumb span { color: var(--black); }
+
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gray-3);
+    margin-bottom: 16px;
+  }
+
+  .hero-h1 {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--black);
+    margin-bottom: 20px;
+  }
+
+  .hero-lead {
+    font-size: 13px;
+    line-height: 2.1;
+    color: var(--gray-1);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 32px;
+  }
+
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 72px;
+    font-weight: 400;
+    color: var(--gray-5);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--gray-3);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  /* ── SERVICE NAV ── */
+  .svc-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 0.5px solid var(--gray-5);
+    background: var(--white);
+  }
+
+  .svc-tab {
+    padding: 16px 20px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gray-3);
+    border-right: 0.5px solid var(--gray-5);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+    user-select: none;
+  }
+
+  .svc-tab:last-child { border-right: none; }
+
+  .svc-tab:hover { color: var(--black); }
+
+  .svc-tab.active {
+    color: var(--black);
+  }
+
+  .svc-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5px;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: var(--black);
+  }
+
+  /* ── SERVICE BLOCKS ── */
+  .svc-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 0.5px solid var(--gray-5);
+    transition: opacity 0.3s;
+  }
+
+  .svc-block.hidden {
+    display: none;
+  }
+
+  .svc-block.reverse { direction: rtl; }
+  .svc-block.reverse > * { direction: ltr; }
+
+  .svc-visual {
+    background: var(--gray-6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    border-right: 0.5px solid var(--gray-5);
+  }
+
+  .svc-block.reverse .svc-visual {
+    border-right: none;
+    border-left: 0.5px solid var(--gray-5);
+  }
+
+  .svc-content {
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .svc-big-num {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 400;
+    color: var(--gray-5);
+    line-height: 1;
+    margin-bottom: -8px;
+  }
+
+  .svc-en {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gray-3);
+    margin-bottom: 8px;
+  }
+
+  .svc-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .svc-subtitle {
+    font-size: 12px;
+    color: var(--gray-2);
+    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+  }
+
+  .svc-desc {
+    font-size: 13px;
+    line-height: 2.1;
+    color: var(--gray-1);
+    margin-bottom: 28px;
+  }
+
+  .svc-list {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .svc-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--gray-5);
+    font-size: 12px;
+    color: var(--gray-1);
+    letter-spacing: 0.03em;
+  }
+
+  .svc-list li:first-child {
+    border-top: 0.5px solid var(--gray-5);
+  }
+
+  .svc-list li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gray-4);
+    flex-shrink: 0;
+  }
+
+  .svc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--black);
+    border-bottom: 0.5px solid var(--black);
+    padding-bottom: 2px;
+    transition: gap 0.2s;
+    align-self: flex-start;
+    cursor: pointer;
+  }
+
+  .svc-link:hover { gap: 12px; }
+
+  .svc-link svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* ── CTA ── */
+  .cta {
+    padding: 72px 48px;
+    text-align: center;
+    background: #fafafa;
+    border-bottom: 0.5px solid var(--gray-5);
+  }
+
+  .cta-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gray-3);
+    margin-bottom: 16px;
+  }
+
+  .cta-h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--gray-1);
+    margin-bottom: 36px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--black);
+    border: 0.5px solid var(--gray-2);
+    padding: 14px 32px;
+    background: var(--white);
+    cursor: pointer;
+    transition: background 0.2s, gap 0.2s;
+  }
+
+  .cta-btn:hover { background: var(--gray-6); gap: 14px; }
+
+  .cta-btn svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.5px solid var(--gray-5);
+    background: var(--white);
+  }
+
+  .foot-name {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--gray-2);
+  }
+
+  .foot-addr {
+    font-size: 11px;
+    color: var(--gray-3);
+    margin-top: 4px;
+    line-height: 1.7;
+  }
+
+  .foot-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .foot-links a {
+    font-size: 11px;
+    color: var(--gray-3);
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+
+  .foot-links a:hover { color: var(--black); }
+
+  /* ── SVG illustrations ── */
+  .illust { opacity: 0.85; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    株式会社N's Create.
+    <small>n-cre.jp</small>
+  </div>
+  <div class="nav-links">
+    <a href="#">HOME</a>
+    <a href="#" class="active">SERVICE</a>
+    <a href="#">WORKS</a>
+    <a href="#">COMPANY</a>
+    <a href="#">RECRUIT</a>
+    <button class="nav-cta">CONTACT</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="breadcrumb">
+      HOME
+      <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="2,1 6,4 2,7"/></svg>
+      <span>SERVICE</span>
+    </div>
+    <p class="hero-tag">SERVICE / 事業領域</p>
+    <h1 class="hero-h1">社会に求められる<br>新しい価値を、創造する。</h1>
+    <p class="hero-lead">今とこれからの時代のニーズを感じ取り、従来の考えにとらわれず、ひとや、まち、自分たちが豊かになるために必要な価値を考え、つくり出せる企業へ。私たちは、不動産×クリエイティブによって、新しい価値を創造し、豊かさを生み出していきます。</p>
+  </div>
+  <div class="hero-right">
+    <div>
+      <div class="hero-stat-num">03</div>
+      <div class="hero-stat-label">BUSINESS DOMAINS</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE TABS -->
+<div class="svc-tabs">
+  <div class="svc-tab active" onclick="showTab(0)">01 — リノベーション事業</div>
+  <div class="svc-tab" onclick="showTab(1)">02 — CREATIVE LAB</div>
+  <div class="svc-tab" onclick="showTab(2)">03 — Re;Build</div>
+</div>
+
+<!-- BLOCK 01: RENOVATION -->
+<div class="svc-block" id="block-0">
+  <div class="svc-visual">
+    <svg class="illust" width="280" height="340" viewBox="0 0 280 340" xmlns="http://www.w3.org/2000/svg">
+      <rect x="50" y="80" width="180" height="220" fill="none" stroke="#d0d0d0" stroke-width="0.5"/>
+      <rect x="68" y="100" width="58" height="58" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="154" y="100" width="58" height="58" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="68" y="175" width="58" height="58" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="154" y="175" width="58" height="58" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="108" y="250" width="64" height="50" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <line x1="50" y1="168" x2="230" y2="168" stroke="#ececec" stroke-width="0.5"/>
+      <line x1="50" y1="243" x2="230" y2="243" stroke="#ececec" stroke-width="0.5"/>
+      <line x1="140" y1="80" x2="140" y2="300" stroke="#ececec" stroke-width="0.5"/>
+      <line x1="50" y1="80" x2="140" y2="38" stroke="#d0d0d0" stroke-width="0.5"/>
+      <line x1="230" y1="80" x2="140" y2="38" stroke="#d0d0d0" stroke-width="0.5"/>
+      <line x1="20" y1="300" x2="260" y2="300" stroke="#d0d0d0" stroke-width="0.5"/>
+      <circle cx="50" cy="80" r="2" fill="#cccccc"/>
+      <circle cx="230" cy="80" r="2" fill="#cccccc"/>
+      <circle cx="140" cy="38" r="2" fill="#cccccc"/>
+      <circle cx="20" cy="300" r="2" fill="#cccccc"/>
+      <circle cx="260" cy="300" r="2" fill="#cccccc"/>
+      <text x="140" y="325" text-anchor="middle" font-size="8" fill="#cccccc" font-family="sans-serif" letter-spacing="3">RENOVATION</text>
+    </svg>
+  </div>
+  <div class="svc-content">
+    <div class="svc-big-num">01</div>
+    <p class="svc-en">RENOVATION</p>
+    <h2 class="svc-title">リノベーション事業</h2>
+    <p class="svc-subtitle">お住まいづくり — 自分らしい暮らしへ</p>
+    <p class="svc-desc">お客様にあった自分らしい暮らしを提供する事業。中古住宅＋リノベーションという住まいの選択肢を提案し、不動産と建築のプロが「お住まいづくり」をワンストップでサポートします。物件探しから資金計画、設計・施工、将来の住み替えまで一貫してお手伝いします。</p>
+    <ul class="svc-list">
+      <li>中古住宅＋リノベーション（ワンストップ対応）</li>
+      <li>持ち家・賃貸物件のリノベーション</li>
+      <li>物件探し・資金計画・住み替えサポート</li>
+      <li>ホームインスペクション（住宅診断）対応</li>
+      <li>戸建て・マンション問わず無料相談受付</li>
+    </ul>
+    <a class="svc-link" href="https://n-cre.jp/service/renovation/">
+      VIEW MORE
+      <svg viewBox="0 0 12 12"><polyline points="2,6 10,6"/><polyline points="6,2 10,6 6,10"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- BLOCK 02: CREATIVE LAB -->
+<div class="svc-block reverse hidden" id="block-1">
+  <div class="svc-visual">
+    <svg class="illust" width="280" height="340" viewBox="0 0 280 340" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="60" width="220" height="200" fill="none" stroke="#d0d0d0" stroke-width="0.5"/>
+      <line x1="30" y1="160" x2="250" y2="160" stroke="#e8e8e8" stroke-width="0.5"/>
+      <line x1="140" y1="60" x2="140" y2="260" stroke="#e8e8e8" stroke-width="0.5"/>
+      <rect x="48" y="78" width="74" height="68" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="158" y="78" width="74" height="68" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="48" y="178" width="74" height="68" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="158" y="178" width="74" height="68" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <circle cx="140" cy="160" r="14" fill="none" stroke="#cccccc" stroke-width="0.5"/>
+      <circle cx="140" cy="160" r="3" fill="#cccccc"/>
+      <line x1="140" y1="146" x2="140" y2="140" stroke="#cccccc" stroke-width="0.5"/>
+      <line x1="140" y1="174" x2="140" y2="180" stroke="#cccccc" stroke-width="0.5"/>
+      <line x1="126" y1="160" x2="120" y2="160" stroke="#cccccc" stroke-width="0.5"/>
+      <line x1="154" y1="160" x2="160" y2="160" stroke="#cccccc" stroke-width="0.5"/>
+      <text x="140" y="295" text-anchor="middle" font-size="8" fill="#cccccc" font-family="sans-serif" letter-spacing="3">CREATIVE LAB</text>
+    </svg>
+  </div>
+  <div class="svc-content">
+    <div class="svc-big-num">02</div>
+    <p class="svc-en">CREATIVE LAB</p>
+    <h2 class="svc-title">CREATIVE LAB事業</h2>
+    <p class="svc-subtitle">思いをデザインする — 差別化を求めるお客様へ</p>
+    <p class="svc-desc">お客様のプロジェクト企画や想いをもとにクリエイティブな考えで、コンセプト設計・ブランディングを実施。ロゴ開発や広告企画、Web開発、さらにはプロジェクトの舞台となる空間の設計と施工まで行う事業です。どこか当たり前で、普通にはない差別化を求めるお客様向けのサービスを提供しています。</p>
+    <ul class="svc-list">
+      <li>企画コンサルティング・事業開発</li>
+      <li>空間設計デザイン・施工</li>
+      <li>IT・Web戦略・マーケティング</li>
+      <li>グラフィックデザイン・ブランディング</li>
+      <li>店舗開業に伴う広報活動支援</li>
+    </ul>
+    <a class="svc-link" href="https://n-cre.jp/service/creative_lab/">
+      VIEW MORE
+      <svg viewBox="0 0 12 12"><polyline points="2,6 10,6"/><polyline points="6,2 10,6 6,10"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- BLOCK 03: RE;BUILD -->
+<div class="svc-block hidden" id="block-2">
+  <div class="svc-visual">
+    <svg class="illust" width="280" height="340" viewBox="0 0 280 340" xmlns="http://www.w3.org/2000/svg">
+      <rect x="50" y="50" width="180" height="220" fill="none" stroke="#d0d0d0" stroke-width="0.5"/>
+      <rect x="50" y="50" width="180" height="52" fill="#f0f0f0" stroke="#d8d8d8" stroke-width="0.5"/>
+      <line x1="50" y1="102" x2="230" y2="102" stroke="#d8d8d8" stroke-width="0.5"/>
+      <line x1="50" y1="165" x2="230" y2="165" stroke="#ececec" stroke-width="0.5"/>
+      <line x1="50" y1="220" x2="230" y2="220" stroke="#ececec" stroke-width="0.5"/>
+      <line x1="140" y1="102" x2="140" y2="270" stroke="#ececec" stroke-width="0.5"/>
+      <rect x="66" y="118" width="56" height="36" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="158" y="118" width="56" height="36" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="66" y="174" width="56" height="36" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="158" y="174" width="56" height="36" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="66" y="228" width="56" height="28" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <rect x="158" y="228" width="56" height="28" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+      <text x="140" y="80" text-anchor="middle" font-size="8" fill="#bbbbbb" font-family="sans-serif" letter-spacing="2">RE ; BUILD</text>
+      <text x="140" y="305" text-anchor="middle" font-size="8" fill="#cccccc" font-family="sans-serif" letter-spacing="3">RE ; BUILD</text>
+    </svg>
+  </div>
+  <div class="svc-content">
+    <div class="svc-big-num">03</div>
+    <p class="svc-en">RE ; BUILD</p>
+    <h2 class="svc-title">Re;Build事業</h2>
+    <p class="svc-subtitle">まちづくり — 建物に新たな価値を吹き込む</p>
+    <p class="svc-desc">古くなったビルを再生・運営サポートする事業。既存建物の再活用の提案から開発までをワンストップで提供。その建物に新たな価値を吹き込み、まちを豊かにします。不動産再生を通じて、仙台の景観と文化を次世代に受け継ぎます。</p>
+    <ul class="svc-list">
+      <li>既存建物の再活用提案・開発</li>
+      <li>ビル再生・リノベーション施工</li>
+      <li>商業施設・宿泊施設の企画・運営</li>
+      <li>不動産×まちづくりのワンストップ対応</li>
+      <li>オーナー向けアフターメンテナンス</li>
+    </ul>
+    <a class="svc-link" href="https://n-cre.jp/service/rebuild/">
+      VIEW MORE
+      <svg viewBox="0 0 12 12"><polyline points="2,6 10,6"/><polyline points="6,2 10,6 6,10"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="cta-label">CONTACT</p>
+  <h2 class="cta-h2">まずは、お気軽にご相談ください。</h2>
+  <p class="cta-sub">物件の売却・購入・リフォームについて、どんな小さなことでも承ります。<br>戸建て・マンション問わず、無料相談を随時受け付けています。</p>
+  <a class="cta-btn" href="https://n-cre.jp/contact/">
+    お問い合わせフォーム
+    <svg viewBox="0 0 13 13"><polyline points="2,6.5 11,6.5"/><polyline points="6.5,2 11,6.5 6.5,11"/></svg>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="foot-name">株式会社N's Create.</div>
+    <div class="foot-addr">〒980-0011 宮城県仙台市青葉区上杉3丁目3-21 上杉NSビル　TEL 022-721-7550<br>© 株式会社N's Create. All rights reserved.</div>
+  </div>
+  <div class="foot-links">
+    <a href="https://n-cre.jp/privacypolicy/">プライバシーポリシー</a>
+    <a href="https://n-cre.jp/sitemap/">サイトマップ</a>
+    <a href="https://n-cre.jp/recruit/">RECRUIT</a>
+  </div>
+</footer>
+
+<script>
+  function showTab(index) {
+    document.querySelectorAll('.svc-tab').forEach((t, i) => {
+      t.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.svc-block').forEach((b, i) => {
+      b.classList.toggle('hidden', i !== index);
+    });
+    const block = document.getElementById('block-' + index);
+    if (block) {
+      block.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+</script>
+
+</body>
+</html>
